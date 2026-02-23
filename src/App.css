@@ -1,0 +1,392 @@
+/* App-specific styles and overrides */
+
+/* Condition-specific accent variables */
+[data-condition="clear"] {
+  --accent-current: var(--accent-clear);
+}
+
+[data-condition="cloudy"] {
+  --accent-current: var(--accent-cloudy);
+}
+
+[data-condition="rain"] {
+  --accent-current: var(--accent-rain);
+}
+
+[data-condition="storm"] {
+  --accent-current: var(--accent-storm);
+}
+
+[data-condition="snow"] {
+  --accent-current: var(--accent-snow);
+}
+
+[data-condition="night"] {
+  --accent-current: var(--accent-night);
+}
+
+/* Temperature value special styling */
+.temperature-value {
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hourly river gradient fade */
+.hourly-river::before,
+.hourly-river::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hourly-section {
+  position: relative;
+}
+
+.hourly-river::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--gradient-current) 0%, transparent 100%);
+}
+
+.hourly-river::after {
+  right: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--gradient-current) 100%);
+}
+
+/* Weather hero enhancements */
+.weather-hero {
+  position: relative;
+}
+
+.weather-hero::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  left: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--accent-current) 0%, transparent 70%);
+  opacity: 0.1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+/* Day row temperature bar visualization */
+.day-row .day-temps {
+  position: relative;
+}
+
+.day-row::after {
+  content: '';
+  position: absolute;
+  right: 80px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-rain), var(--accent-cloudy), var(--accent-clear));
+  border-radius: 2px;
+  opacity: 0.4;
+}
+
+/* Location card hover glow */
+.location-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, var(--accent-current), transparent);
+  border-radius: calc(var(--radius-lg) + 2px);
+  opacity: 0;
+  transition: opacity var(--transition-micro);
+  z-index: -1;
+}
+
+.location-card:hover::before {
+  opacity: 0.3;
+}
+
+.location-card {
+  position: relative;
+}
+
+/* Globe view enhancements */
+.globe-view::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(74, 144, 217, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Globe stars effect */
+.globe-view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(2px 2px at 50px 160px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 90px 40px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 160px 120px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 200px 50px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 250px 90px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 300px 150px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 350px 30px, rgba(255, 255, 255, 0.4), transparent);
+  background-repeat: repeat;
+  background-size: 400px 200px;
+  animation: twinkle 8s ease-in-out infinite;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Detail card icon glow */
+.detail-card span[style*="fontSize: 20"] {
+  filter: drop-shadow(0 0 8px var(--accent-current));
+}
+
+/* Scrollbar styling for hourly river */
+.hourly-river {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.hourly-river::-webkit-scrollbar {
+  height: 4px;
+}
+
+.hourly-river::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hourly-river::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+/* Focus states for accessibility */
+button:focus-visible,
+input:focus-visible,
+.location-card:focus-visible,
+.hour-card:focus-visible,
+.day-row:focus-visible {
+  outline: 2px solid var(--accent-current);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+
+  .globe-trigger,
+  .settings-trigger,
+  .globe-view {
+    display: none !important;
+  }
+
+  .condition-canvas {
+    background: white !important;
+  }
+
+  .surface-card,
+  .hour-card,
+  .day-row,
+  .detail-card,
+  .location-card {
+    background: white !important;
+    border: 1px solid #e0e0e0 !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+
+  .surface-card,
+  .hour-card,
+  .day-row,
+  .detail-card,
+  .location-card {
+    background: var(--surface-elevated);
+    border: 2px solid var(--text-primary);
+  }
+
+  .text-secondary,
+  .text-whisper {
+    color: var(--text-primary);
+  }
+}
+
+/* === Search Results Dropdown === */
+.search-results {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  margin-bottom: 8px;
+  background: var(--surface-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+  transition: background var(--transition-micro);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.result-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.result-country {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.search-loading {
+  padding: var(--space-lg);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* === Saved Locations in Globe View === */
+.globe-saved-locations {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 500px;
+}
+
+.globe-saved-locations h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.saved-locations-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+.saved-location-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-micro);
+}
+
+.saved-location-chip:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.chip-delete {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all var(--transition-micro);
+}
+
+.chip-delete:hover {
+  background: rgba(255, 100, 100, 0.6);
+}
+
+/* === Enhanced Loading Skeleton === */
+.skeleton {
+  background: linear-gradient(90deg,
+      rgba(200, 200, 200, 0.3) 25%,
+      rgba(200, 200, 200, 0.5) 50%,
+      rgba(200, 200, 200, 0.3) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-temp {
+  border-radius: var(--radius-md);
+}
+
+/* === Update time indicator === */
+.last-updated {
+  font-size: 11px;
+  color: var(--text-whisper);
+  text-align: center;
+  margin-top: var(--space-lg);
+}
+
+/* === Refresh button enhancement === */
+.settings-trigger {
+  animation: none;
+}
+
+.settings-trigger:active {
+  animation: spin 0.5s ease-out;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
